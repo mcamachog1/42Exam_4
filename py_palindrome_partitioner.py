@@ -6,19 +6,24 @@ def palindrome_partitioner(s: str) -> int:
 	if is_palindrome(s):
 		return cuts
 
-	while i < size - 1:
+	# breakpoint()
+	while i < size:
 		index, tail =  first_palindrome(s)
 		if index == (size - 1):
+			if len(tail) == 1:
+				cuts += 1
 			return cuts
 		elif index < (size - 1):
 			cuts += 1
-			i = index
+			i = 0
 			s = tail
+			size = len(s)
 
 	return cuts
 
 
 def first_palindrome(str_in: str) -> tuple[int, str]:
+	# breakpoint()
 	size = len(str_in)
 	if is_palindrome(str_in):
 		return (size - 1, str_in)
@@ -35,7 +40,7 @@ def first_palindrome(str_in: str) -> tuple[int, str]:
 
 def is_palindrome(s: str) -> bool:
 	size = len(s)
-	print (f"\n{s}\n")
+	# print (f"\n{s}\n")
 	if size == 1 or size == 0:
 		return True
 	if size == 2:
@@ -49,9 +54,8 @@ def is_palindrome(s: str) -> bool:
 	
 
 def main():
-	print (palindrome_partitioner("bbaabbb"))
-	# print(
-	# 	palindrome_partitioner("aab")
-	# )
+	print(
+		palindrome_partitioner("aaba")
+	)
 
 main()
